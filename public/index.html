@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citadel Analytics — Zimbabwe Compliance Intelligence</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="hdr">
+    <div class="hdr-left">
+      <div class="hdr-logo">CITADEL<span> ANALYTICS</span></div>
+      <div class="hdr-divider"></div>
+      <div class="hdr-sub">Zimbabwe Compliance Intelligence Platform</div>
+    </div>
+    <div class="hdr-right">
+      <span class="scope-tag">FinCrime</span>
+      <span class="scope-tag">Regulatory</span>
+      <div class="ai-pill"><div class="ai-dot"></div>System Online</div>
+    </div>
+  </header>
+
+  <!-- ── Status marquee ─────────────────────────────────────────────────── -->
+  <div class="status-bar"></div>
+
+  <!-- ── Message feed ───────────────────────────────────────────────────── -->
+  <main class="messages" id="messages">
+
+    <div class="welcome" id="welcome">
+      <div class="welcome-masthead">
+        <div class="welcome-title">CITADEL<br><span>ANALYTICS</span></div>
+        <div class="welcome-subtitle">Zimbabwe Financial Crime &amp; Regulatory Compliance Intelligence</div>
+        <p class="welcome-desc">
+          Upload a document or submit a query. Citadel automatically detects financial crime,
+          sanctions exposure, and regulatory compliance gaps across all Zimbabwean regulatory
+          frameworks — delivering findings and actionable recommendations.
+          This platform is scoped exclusively to compliance and financial crime. All other queries are declined.
+        </p>
+        <div class="module-grid">
+          <div class="module-cell crime">AML Detection</div>
+          <div class="module-cell crime">Sanctions Screen</div>
+          <div class="module-cell crime">Fraud Analysis</div>
+          <div class="module-cell crime">Shell Companies</div>
+          <div class="module-cell">ZIMRA / Tax</div>
+          <div class="module-cell">RBZ / FX</div>
+          <div class="module-cell">PRAZ / Procurement</div>
+          <div class="module-cell">Labour / NSSA</div>
+          <div class="module-cell">ZIDA / Investment</div>
+          <div class="module-cell">SECZ / Securities</div>
+          <div class="module-cell">EMA / Environment</div>
+          <div class="module-cell">POTRAZ / Telecoms</div>
+        </div>
+      </div>
+
+      <div class="queries-label">Sample queries</div>
+
+      <div class="example-qs">
+        <div class="example-q" onclick="submitExample(this.textContent)">
+          A supplier received 15 payments of $9,900 each over 30 days from 6 different companies, then transferred to a BVI holding company. Is this suspicious?
+        </div>
+        <div class="example-q" onclick="submitExample(this.textContent)">
+          We are a foreign investor wanting to open a fintech company in Zimbabwe. What regulatory licences and compliance obligations apply?
+        </div>
+        <div class="example-q" onclick="submitExample(this.textContent)">
+          Screen these entities: Robert Chikwanda, Tendai Mugabe Holdings Ltd, Zimbabwe Resources Corp. Check for sanctions and PEP status.
+        </div>
+        <div class="example-q" onclick="submitExample(this.textContent)">
+          We want to retrench 20 employees. What are our ZIMRA PAYE, Labour Act, and NSSA compliance obligations?
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Input terminal ─────────────────────────────────────────────────── -->
+  <footer class="input-area">
+
+    <div class="file-preview" id="file-preview" style="display:none">
+      <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+      </svg>
+      <span id="file-name">—</span>
+      <button onclick="clearFile()">×</button>
+    </div>
+
+    <div class="input-row">
+      <div class="input-left">
+        <textarea
+          class="input-box"
+          id="input-box"
+          placeholder="Enter query — AML, sanctions, ZIMRA, RBZ, PRAZ, Labour Act, ZIDA, fraud… or attach a document."
+          rows="2"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <div class="input-hint">Click ANALYSE or press ↵ Return &nbsp;·&nbsp; Shift+↵ new line &nbsp;·&nbsp; PDF · Excel · CSV · PNG accepted</div>
+      </div>
+
+      <div class="input-actions">
+        <div class="upload-btn" title="Attach document — PDF, Excel, CSV, PNG">
+          <input
+            type="file"
+            id="file-input"
+            accept=".pdf,.png,.jpg,.jpeg,.xlsx,.xls,.csv"
+            onchange="handleFileSelect(this)"
+          />
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+          </svg>
+        </div>
+        <button class="submit-btn" id="submit-btn" onclick="submitQuery()" title="Submit query">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+          <span>ANALYSE</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      CITADEL ANALYTICS · AI-ASSISTED SCREENING ONLY · VERIFY SANCTIONS AGAINST LIVE DATABASES · CONSULT A QUALIFIED ZIMBABWE COMPLIANCE OFFICER BEFORE ACTING ON ANY REPORT
+    </p>
+
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="/js/app.js"></script>
+
+</body>
+</html>
